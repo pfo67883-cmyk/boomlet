@@ -1,0 +1,19 @@
+{
+  "name": "boomlet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Boomlet - live trivia where you grab the dynamite.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boomlet — Live trivia with a bang</title>
+  <meta name="description" content="Host live trivia, invite friends with a PIN, pick a chaotic character and grab the dynamite. Build your own game in minutes.">
+  <meta name="theme-color" content="#120726">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Boomlet — Grab the dynamite. Steal the show.">
+  <meta property="og:description" content="Live trivia with friends, 28 chaotic characters and a stick of dynamite worth +200 points.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="page">
+    <header class="nav">
+      <div class="nav-inner wrap">
+        <a class="brand" href="/" aria-label="Boomlet home">
+          <span class="brand-mark" data-icon="dynamite"></span>
+          <span class="brand-word">boomlet<em>!</em></span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#games" data-i18n="nav.games">Games</a>
+          <a href="#your-games" data-i18n="nav.yourGames">Your games</a>
+          <a href="#how" data-i18n="nav.how">How it works</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn sound-btn" type="button" data-sound-toggle title="Turn sound off" aria-label="Turn sound off"></button>
+          <a href="#join" class="btn btn-ghost btn-sm nav-join" data-i18n="nav.join">Join a game</a>
+          <a href="/create" class="btn btn-primary btn-sm"><span data-i18n="nav.create">Create</span> <span aria-hidden="true">+</span></a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <span class="hero-kicker"><span class="pulse-dot"></span> <span data-i18n="hero.kicker">Live trivia with a very short fuse</span></span>
+          <h1 data-i18n="hero.title">Grab the <span class="grad-text">dynamite.</span><br>Steal the show.</h1>
+          <p class="hero-lede" data-i18n="hero.lede">Host a wild quiz, share the PIN and watch your friends scramble. Answer fast, pick a ridiculous character and tap the dynamite for a <strong>+200 point boom</strong>.</p>
+
+          <form class="pin-form" id="joinForm" novalidate>
+            <div class="pin-field">
+              <label class="pin-label" for="joinPin" data-i18n="hero.pinLabel">GAME PIN</label>
+              <input class="pin-input" id="joinPin" name="pin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="123 456" aria-describedby="pinHint">
+            </div>
+            <button class="btn btn-primary btn-lg" type="submit"><span data-i18n="hero.join">Join game</span> <span class="arrow" aria-hidden="true">→</span></button>
+          </form>
+          <p class="pin-hint" id="pinHint" data-i18n="hero.hint">Ask the host for the 6-digit code. No downloads, no sign-ups.</p>
+
+          <div class="hero-actions">
+            <a href="/create" class="btn btn-light"><span data-icon="palette" aria-hidden="true"></span> <span data-i18n="hero.createOwn">Create your own</span></a>
+            <a href="/host?demo=1" class="btn btn-ghost"><span class="play-tri" aria-hidden="true" data-icon="play"></span> <span data-i18n="hero.demo">Try a demo</span></a>
+          </div>
+
+          <div class="hero-proof">
+            <div class="proof-avatars" id="proofAvatars" aria-hidden="true"></div>
+            <p><strong>12,480+</strong> games blown up this week</p>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-stage">
+            <span class="art-blob"></span>
+            <svg class="art-burst" viewBox="0 0 200 200">
+              <path d="M100 2l13 51 38-35-24 46 52-11-42 32 50 19-54 4 29 44-46-27-3 55-17-53-41 34 22-48-53 10 44-33-49-21 55-2-28-47 46 28z"/>
+            </svg>
+            <span class="art-dynamite" data-icon="dynamite"></span>
+            <span class="art-spark spark-a">✦</span>
+            <span class="art-spark spark-b">✦</span>
+            <span class="art-spark spark-c">✧</span>
+            <span class="art-sticker">BOOM!</span>
+
+            <div class="art-tile tile-a"><svg viewBox="0 0 24 24"><path d="M12 2.6 22.4 21H1.6L12 2.6Z"/></svg></div>
+            <div class="art-tile tile-b"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div>
+            <div class="art-tile tile-c"><svg viewBox="0 0 24 24"><path d="M12 1.6 22.4 12 12 22.4 1.6 12 12 1.6Z"/></svg></div>
+
+            <div class="art-card art-pin">
+              <span class="art-pin-label">GAME PIN</span>
+              <strong>482 913</strong>
+              <span class="art-pin-sub">join in 10 seconds</span>
+            </div>
+
+            <div class="art-card art-player">
+              <span class="avatar avatar-sm" style="background:linear-gradient(145deg,#c8f560,#2bd9a8)"><img class="avatar-img" src="/avatar/frog.svg" alt="Hopps"></span>
+              <div class="art-player-info">
+                <strong>Hopps</strong>
+                <small>1,240 pts</small>
+              </div>
+              <span class="mini-dyn"><span data-icon="dynamite"></span> 3</span>
+            </div>
+
+            <div class="art-bonus">
+              <span class="bonus-plus">+200</span>
+              <span class="bonus-label">DYNAMITE!</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Grab the dynamite</span><i>✦</i><span>Answer fast</span><i>✦</i><span>Steal the show</span><i>✦</i><span>28 chaotic characters</span><i>✦</i><span>Zero boring rounds</span><i>✦</i><span>Grab the dynamite</span><i>✦</i><span>Answer fast</span><i>✦</i><span>Steal the show</span><i>✦</i><span>28 chaotic characters</span><i>✦</i><span>Zero boring rounds</span><i>✦</i>
+        </div>
+      </div>
+
+      <section class="section wrap" id="games">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span data-icon="sparkles"></span> <span data-i18n="featured.eyebrow">Ready to play</span></span>
+            <h2 data-i18n="featured.title">Featured games</h2>
+            <p data-i18n="featured.desc">Fresh packs built in the Boomlet lab. Pick one, share the PIN, watch the chaos.</p>
+          </div>
+          <a href="#your-games" class="btn btn-ghost btn-sm"><span data-i18n="featured.makeOwn">Make your own</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="game-grid" id="officialGames" aria-busy="true">
+          <div class="game-card skeleton"></div>
+          <div class="game-card skeleton"></div>
+          <div class="game-card skeleton"></div>
+          <div class="game-card skeleton"></div>
+          <div class="game-card skeleton"></div>
+          <div class="game-card skeleton"></div>
+          <div class="game-card skeleton"></div>
+          <div class="game-card skeleton"></div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="your-games">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow"><span data-icon="palette"></span> <span data-i18n="yourGames.eyebrow">Your lab</span></span>
+            <h2 data-i18n="yourGames.title">Your games</h2>
+            <p data-i18n="yourGames.desc">Questions, answers, time limits, your rules. Saved right here in your browser.</p>
+          </div>
+          <a href="/create" class="btn btn-primary btn-sm"><span data-i18n="yourGames.new">New game</span> <span aria-hidden="true">+</span></a>
+        </div>
+        <div class="my-games-grid" id="myGamesGrid"></div>
+      </section>
+
+      <section class="section wrap" id="how">
+        <div class="how-panel">
+          <div class="how-head">
+            <span class="eyebrow"><span data-icon="sparkles"></span> <span data-i18n="how.eyebrow">Easy as pie</span></span>
+            <h2 data-i18n="how.title">Three steps to total chaos</h2>
+          </div>
+          <div class="how-grid">
+            <article class="how-step">
+              <span class="how-num">01</span>
+              <span class="how-emoji" data-icon="phone"></span>
+              <h3 data-i18n="how.1.title">Share the PIN</h3>
+              <p data-i18n="how.1.desc">Friends open Boomlet on any phone or laptop and type the 6-digit code. That's it.</p>
+            </article>
+            <article class="how-step">
+              <span class="how-num">02</span>
+              <span class="how-emoji" data-icon="users"></span>
+              <h3 data-i18n="how.2.title">Pick a character</h3>
+              <p data-i18n="how.2.desc">28 little chaos gremlins to choose from. Pick a favourite or let destiny decide.</p>
+            </article>
+            <article class="how-step">
+              <span class="how-num">03</span>
+              <span class="how-emoji" data-icon="dynamite"></span>
+              <h3 data-i18n="how.3.title">Grab the dynamite</h3>
+              <p data-i18n="how.3.desc">Answer fast for points. Mid-round, tap the dynamite for +200 and instant bragging rights.</p>
+            </article>
+          </div>
+          <div class="how-footer">
+            <p data-i18n="how.footer"><strong>8 official packs. 28 characters. Infinite rematches.</strong> Your game could be next.</p>
+            <a href="/create" class="btn btn-light"><span data-i18n="how.build">Build your game</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band wrap">
+        <div class="cta-card">
+          <span class="cta-burst" aria-hidden="true">✦</span>
+          <div class="cta-copy">
+            <span class="eyebrow"><span data-icon="boom"></span> <span data-i18n="cta.eyebrow">Last call</span></span>
+            <h2 data-i18n="cta.title">Ready to blow up the group chat?</h2>
+            <p data-i18n="cta.desc">Spin up a game in minutes. Perfect for classrooms, game nights and family arguments.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="/create" class="btn btn-primary btn-lg" data-i18n="cta.create">Create a game</a>
+            <a href="/host?demo=1" class="btn btn-ghost" data-i18n="cta.demo">Watch the demo</a>
+          </div>
+          <span class="cta-emoji" aria-hidden="true" data-icon="dynamite"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner wrap">
+        <div class="footer-left">
+          <a class="brand" href="/">
+            <span class="brand-mark" data-icon="dynamite"></span>
+            <span class="brand-word">boomlet<em>!</em></span>
+          </a>
+          <p data-i18n="footer.tag">Trivia with a short fuse.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#games">Games</a>
+          <a href="/create">Create</a>
+          <a href="/play">Join</a>
+        </div>
+      </div>
+      <div class="wrap footer-legal">
+        <p data-i18n="footer.legal">Boomlet is an indie party game. Not affiliated with Kahoot! or Blooket. Built with a lot of dynamite.</p>
+        <p>© 2026 Boomlet</p>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

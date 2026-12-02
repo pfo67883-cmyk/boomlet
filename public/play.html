@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Join a game — Boomlet</title>
+  <meta name="description" content="Join a live Boomlet trivia game with your game PIN. Pick a character, answer fast and grab the dynamite.">
+  <meta name="theme-color" content="#120726">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/play.css">
+</head>
+<body class="play-body">
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="reconnect-banner is-hidden" id="reconnectBanner"><span class="reconnect-dot"></span> Reconnecting to the game…</div>
+
+  <!-- ============================ LOADING ============================ -->
+  <section class="play-screen player-loading is-hidden" id="screen-loading">
+    <div class="p-loading-card">
+      <span class="p-loading-dyn" aria-hidden="true" data-icon="dynamite"></span>
+      <span class="p-loading-word">boomlet<em>!</em></span>
+      <span class="p-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p>Finding your game…</p>
+    </div>
+  </section>
+
+  <!-- ============================ JOIN ============================ -->
+  <section class="play-screen join-screen" id="screen-enter">
+    <header class="join-top">
+      <a class="brand" href="/" aria-label="Boomlet home">
+        <span class="brand-mark" data-icon="dynamite"></span>
+        <span class="brand-word">boomlet<em>!</em></span>
+      </a>
+      <button class="icon-btn" type="button" data-sound-toggle title="Turn sound off" aria-label="Turn sound off"></button>
+    </header>
+
+    <main class="join-main">
+      <div class="join-hero">
+        <div class="join-dyn" aria-hidden="true" data-icon="dynamite"></div>
+        <h1 class="join-word">boomlet<em>!</em></h1>
+        <p>Grab the dynamite.<br>Steal the show.</p>
+        <div class="join-chips" aria-hidden="true">
+          <span><span data-icon="lightning"></span> Live trivia</span>
+          <span><span data-icon="dynamite"></span> +200 bonus</span>
+          <span><span data-icon="users"></span> 28 characters</span>
+        </div>
+      </div>
+
+      <div class="join-card">
+        <div id="pinStep">
+          <span class="join-kicker">Player entry</span>
+          <h2 data-i18n="play.join.title">Got a game PIN?</h2>
+          <p class="join-sub" data-i18n="play.join.desc">Ask your host, or read it off the big screen.</p>
+          <form class="pin-form" id="pinForm" novalidate>
+            <input id="pinInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000 000" aria-label="Six digit game PIN">
+            <button class="btn btn-primary btn-lg" type="submit" id="pinSubmit"><span data-i18n="play.enter">Enter</span> <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-error is-hidden" id="pinError"></p>
+          <div class="join-or"><span data-i18n="play.orHost">or host your own</span></div>
+          <a class="join-secondary" href="/host"><span data-i18n="play.hostInstead">Host a game instead</span> <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div id="characterStep" class="is-hidden">
+          <div class="join-pin-row">
+            <span data-i18n="play.gamePin">Game PIN</span>
+            <strong id="chosenPin">—</strong>
+            <button type="button" id="changePinBtn" data-i18n="play.change">Change</button>
+          </div>
+          <h2 data-i18n="play.pickChar">Pick your character</h2>
+          <p class="join-sub" data-i18n="play.pickDesc">This is who the lobby sees. Choose wisely.</p>
+          <form id="joinForm" novalidate>
+            <label class="field-label" for="nameInput" data-i18n="play.nickname">Nickname</label>
+            <input class="join-name" id="nameInput" type="text" maxlength="16" placeholder="e.g. TNTina" autocomplete="nickname" spellcheck="false">
+            <div class="picker-head">
+              <span class="field-label" data-i18n="play.character">Character</span>
+              <button class="random-avatar" type="button" id="randomAvatarBtn"><span data-icon="dice" aria-hidden="true"></span> <span data-i18n="play.surprise">Surprise me</span></button>
+            </div>
+            <div class="avatar-picker join-avatars" id="avatarPicker"></div>
+            <p class="form-error is-hidden" id="joinError"></p>
+            <button class="btn btn-primary btn-lg btn-block join-go" type="submit" id="joinBtn"><span data-i18n="play.letsGo">Let's go</span> <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </div>
+
+      <p class="join-foot" data-i18n="play.noDownloads">No downloads. No accounts. Just chaos.</p>
+    </main>
+  </section>
+
+  <!-- ============================ WAITING ============================ -->
+  <section class="play-screen is-hidden" id="screen-waiting">
+    <header class="p-bar">
+      <span class="p-brand"><span data-icon="dynamite"></span> boomlet<em>!</em></span>
+      <button class="icon-btn" type="button" data-sound-toggle title="Turn sound off" aria-label="Turn sound off"></button>
+    </header>
+
+    <main class="waiting-main">
+      <div class="waiting-hero">
+        <div class="waiting-avatar" id="waitingAvatar"></div>
+        <span class="waiting-badge"><span class="live-dot"></span> <span data-i18n="play.youIn">You're in!</span></span>
+        <h1 id="waitingName">Player</h1>
+        <div class="waiting-game"><span id="waitingGameEmoji" aria-hidden="true" data-icon="dynamite"></span><span id="waitingGameTitle">Boomlet game</span></div>
+      </div>
+
+      <div class="waiting-card">
+        <div class="waiting-card-head">
+          <span data-i18n="play.inLobby">In the lobby</span>
+          <b id="waitingCount">0</b>
+        </div>
+        <div class="waiting-roster" id="waitingRoster"></div>
+        <p class="waiting-tip"><span data-icon="dynamite" aria-hidden="true"></span> <span data-i18n="play.tip">First to tap the dynamite gets <strong>+200</strong> points.</span></p>
+      </div>
+
+      <p class="waiting-status"><span class="blink-dot"></span> <span data-i18n="play.waitingForHost">Waiting for the host to start…</span></p>
+    </main>
+  </section>
+
+  <!-- ============================ STARTING ============================ -->
+  <section class="play-screen is-hidden player-starting" id="screen-starting">
+    <div class="p-start-inner">
+      <span class="p-start-kicker" id="playerStartingGame">Boomlet</span>
+      <div class="p-start-num" id="playerStartingNum">3</div>
+      <p data-i18n="play.thumbsReady">Thumbs ready. Eyes on the screen.</p>
+      <div class="p-start-fuse"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ============================ QUESTION ============================ -->
+  <section class="play-screen is-hidden p-game" id="screen-question">
+    <header class="p-game-head">
+      <span class="p-brand-mini" aria-hidden="true" data-icon="dynamite"></span>
+      <div class="p-progress"><span id="playerProgressBar"></span></div>
+      <div class="p-timer" id="playerTimer"><b id="playerTimerNum">20</b></div>
+    </header>
+
+    <main class="p-game-main">
+      <div class="p-game-meta">
+        <span id="playerQuestionCount">Q1 / 8</span>
+        <span id="playerAnsweredCount">0 of 0 answered</span>
+      </div>
+      <div class="p-media" id="playerMedia" aria-hidden="true" data-icon="flask"></div>
+      <h1 class="p-prompt" id="playerPrompt">Question</h1>
+      <div class="p-answers" id="playerAnswers"></div>
+      <div class="p-locked is-hidden" id="playerLocked">
+        <span class="p-locked-icon" id="playerLockedIcon" aria-hidden="true" data-icon="lock"></span>
+        <p id="playerLockedText">Locked in! Waiting for the reveal…</p>
+      </div>
+    </main>
+
+    <div class="p-dyn is-hidden" id="playerDynamite">
+      <button class="p-dyn-btn" type="button" id="playerDynBtn" aria-label="Grab the dynamite for 200 bonus points">
+        <span class="p-dyn-emoji" aria-hidden="true" data-icon="dynamite"></span>
+        <span class="p-dyn-tag" data-i18n="play.grab200">GRAB +200</span>
+      </button>
+    </div>
+    <div class="p-boom" id="playerBoom" aria-hidden="true" data-icon="boom"></div>
+  </section>
+
+  <!-- ============================ REVEAL ============================ -->
+  <section class="play-screen is-hidden" id="screen-reveal">
+    <header class="p-game-head p-reveal-head">
+      <span class="p-brand-mini" aria-hidden="true" data-icon="dynamite"></span>
+      <div class="p-progress"><span id="playerRevealProgressBar"></span></div>
+      <span class="p-q-mini" id="playerRevealQ">Q1</span>
+    </header>
+
+    <main class="p-reveal-main">
+      <div class="p-result is-correct" id="playerResultCard">
+        <div class="p-result-icon" id="playerResultIcon" aria-hidden="true" data-icon="check"></div>
+        <h1 id="playerResultTitle">Nailed it!</h1>
+        <p id="playerResultSub">+850 points</p>
+      </div>
+
+      <div class="p-correct-card" id="playerCorrectCard">
+        <span class="p-correct-shape ans-0" id="playerCorrectShape" aria-hidden="true"></span>
+        <div class="p-correct-copy">
+          <small data-i18n="play.correctWas">Correct answer</small>
+          <strong id="playerCorrectText">…</strong>
+        </div>
+        <span class="p-your-answer is-hidden" id="playerYourAnswer"></span>
+      </div>
+
+      <p class="p-fact is-hidden" id="playerFact"><span data-icon="lightbulb" aria-hidden="true"></span> <span id="playerFactText"></span></p>
+
+      <div class="p-stats">
+        <div><span data-i18n="play.rank">Rank</span><b id="playerRank">#1</b></div>
+        <div><span data-i18n="play.score">Score</span><b id="playerScore">0</b></div>
+        <div><span data-i18n="play.dynamite">Dynamite</span><b id="playerDynCount">0</b></div>
+      </div>
+
+      <div class="p-lb">
+        <div class="p-lb-head"><span data-i18n="host.leaderboard">Leaderboard</span><span class="badge" data-i18n="host.top5">Top 5</span></div>
+        <div class="p-lb-list" id="playerLeaderboard"></div>
+      </div>
+
+      <div class="p-dyn-win is-hidden" id="playerDynWin"></div>
+      <p class="p-next"><span data-i18n="play.nextIn">Next in</span> <b id="playerNextSeconds">5</b>s</p>
+    </main>
+  </section>
+
+  <!-- ============================ FINAL ============================ -->
+  <section class="play-screen is-hidden p-final" id="screen-final">
+    <header class="p-bar">
+      <span class="p-brand"><span data-icon="dynamite"></span> boomlet<em>!</em></span>
+      <button class="icon-btn" type="button" data-sound-toggle title="Turn sound off" aria-label="Turn sound off"></button>
+    </header>
+
+    <main class="p-final-main">
+      <div class="p-final-hero">
+        <span class="p-final-kicker" data-i18n="play.finalResults">Final results</span>
+        <h1 id="playerFinalTitle">What a boom.</h1>
+        <p id="playerFinalSub">0 points · 0 correct</p>
+      </div>
+
+      <div class="p-podium" id="playerPodium"></div>
+
+      <div class="p-final-champ" id="playerFinalChamp"></div>
+      <div class="p-final-you" id="playerFinalYou"></div>
+
+      <div class="p-final-list-card">
+        <div class="p-final-list-head"><span data-i18n="host.finalStandings">Final standings</span><span class="badge" id="playerFinalCount">0 players</span></div>
+        <div class="p-final-list" id="playerFinalList"></div>
+      </div>
+
+      <p class="p-final-wait"><span class="blink-dot"></span> <span data-i18n="play.waitingRestart">Waiting for the host to restart…</span></p>
+      <a href="/" class="btn btn-ghost btn-sm" data-i18n="common.backHome">Back home</a>
+    </main>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/play.js"></script>
+</body>
+</html>

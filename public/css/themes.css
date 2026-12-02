@@ -1,0 +1,12 @@
+/* Shared cover themes */
+.theme-teal { background-image: radial-gradient(120% 120% at 15% 10%, rgba(255, 255, 255, 0.22), transparent 45%), linear-gradient(145deg, #0b4f4a, #0f8a7e 52%, #2bd9c4); }
+.theme-blue { background-image: radial-gradient(120% 120% at 15% 10%, rgba(255, 255, 255, 0.22), transparent 45%), linear-gradient(145deg, #132a74, #2563eb 52%, #38bdf8); }
+.theme-violet { background-image: radial-gradient(120% 120% at 15% 10%, rgba(255, 255, 255, 0.2), transparent 45%), linear-gradient(145deg, #3b1470, #7c3aed 52%, #ec4899); }
+.theme-lime { background-image: radial-gradient(120% 120% at 15% 10%, rgba(255, 255, 255, 0.2), transparent 45%), linear-gradient(145deg, #2c4a08, #65a30d 52%, #2bd9c4); }
+.theme-pink { background-image: radial-gradient(120% 120% at 15% 10%, rgba(255, 255, 255, 0.2), transparent 45%), linear-gradient(145deg, #6b113b, #db2777 52%, #a078ff); }
+.theme-indigo { background-image: radial-gradient(120% 120% at 15% 10%, rgba(255, 255, 255, 0.2), transparent 45%), linear-gradient(145deg, #231a63, #4338ca 52%, #8b5cf6); }
+.theme-orange { background-image: radial-gradient(120% 120% at 15% 10%, rgba(255, 255, 255, 0.24), transparent 45%), linear-gradient(145deg, #7c2d12, #ea580c 52%, #facc15); }
+.theme-yellow { background-image: radial-gradient(120% 120% at 15% 10%, rgba(255, 255, 255, 0.24), transparent 45%), linear-gradient(145deg, #713f12, #d98d00 54%, #ff8a3d); }
+.theme-galaxy { background-image: radial-gradient(120% 120% at 15% 10%, rgba(255, 255, 255, 0.2), transparent 45%), linear-gradient(145deg, #170f3d, #4c1d95 48%, #db2777); }
+
+.theme-swatch { border-radius: 12px; height: 38px; width: 100%; border: 2px solid rgba(255, 255, 255, 0.2); }

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create a game — Boomlet</title>
+  <meta name="description" content="Build your own Boomlet trivia game: questions, answers, timers, emojis and a cover theme.">
+  <meta name="theme-color" content="#120726">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/create.css">
+</head>
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="page">
+    <header class="studio-nav">
+      <div class="wrap studio-nav-inner">
+        <div class="studio-nav-left">
+          <a class="brand" href="/" aria-label="Boomlet home">
+            <span class="brand-mark" data-icon="dynamite"></span>
+            <span class="brand-word">boomlet<em>!</em></span>
+          </a>
+          <span class="studio-crumb"><span aria-hidden="true">/</span> Game studio</span>
+        </div>
+        <div class="studio-nav-actions">
+          <span class="save-state" id="saveState"><span class="save-dot"></span> Not saved yet</span>
+          <button class="icon-btn" type="button" data-sound-toggle title="Turn sound off" aria-label="Turn sound off"></button>
+          <a href="/" class="btn btn-ghost btn-sm">Exit</a>
+          <button class="btn btn-primary btn-sm" type="button" id="saveTop">Save game</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap studio-main">
+      <section class="studio-head">
+        <div class="studio-head-copy">
+          <span class="eyebrow"><span data-icon="flask"></span> The game studio</span>
+          <h1>Build something <span class="grad-text">explosive.</span></h1>
+          <p>Give it a cover, write the questions and set the fuse. Your game is saved right in this browser.</p>
+        </div>
+        <div class="studio-head-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="saveHostTop">Save &amp; host <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <div class="studio-layout">
+        <div class="studio-editor">
+          <section class="studio-panel details-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-step">Step 1</span>
+                <h2>Game details</h2>
+              </div>
+              <span class="badge badge-orange">The vibe</span>
+            </div>
+
+            <div class="details-top">
+              <div class="emoji-field">
+                <label class="field-label" for="gameEmoji">Cover icon</label>
+                <div class="emoji-preview" id="emojiPreview" aria-hidden="true" data-icon="dynamite"></div>
+                <input class="field emoji-input" id="gameEmoji" maxlength="24" autocomplete="off" placeholder="dynamite" aria-label="Cover icon">
+                <div class="emoji-quick" id="emojiQuick" aria-label="Icon suggestions"></div>
+              </div>
+              <div class="details-fields">
+                <div class="form-group">
+                  <label class="field-label" for="gameTitle">Game title <small>required</small></label>
+                  <input class="field input-title" id="gameTitle" maxlength="50" placeholder="Friday Night Chaos" autocomplete="off">
+                </div>
+                <div class="form-group">
+                  <label class="field-label" for="gameDesc">Short description <small>optional</small></label>
+                  <input class="field" id="gameDesc" maxlength="120" placeholder="One line of chaos for your friends." autocomplete="off">
+                </div>
+              </div>
+            </div>
+
+            <div class="theme-field">
+              <span class="field-label">Cover theme</span>
+              <div class="theme-picker" id="themePicker" role="group" aria-label="Cover theme"></div>
+            </div>
+          </section>
+
+          <section class="questions-panel">
+            <div class="questions-heading">
+              <div>
+                <span class="panel-step">Step 2</span>
+                <h2>Questions <span class="count-pill" id="questionCount">1</span></h2>
+                <p>Four answers looks best, but two works too. Mark the correct one with the shape button.</p>
+              </div>
+              <button class="btn btn-primary" type="button" id="addQuestion">+ Add question</button>
+            </div>
+
+            <div class="question-list" id="questionList"></div>
+
+            <button class="add-question-tile" type="button" id="addQuestionBottom">
+              <span aria-hidden="true">+</span> Add another question
+            </button>
+          </section>
+        </div>
+
+        <aside class="studio-side">
+          <div class="studio-sticky">
+            <div class="preview-head">
+              <span>Live preview</span>
+              <span class="badge" id="previewBadge">Unsaved</span>
+            </div>
+            <div class="preview-card">
+              <div class="preview-cover theme-galaxy" id="previewCover">
+                <span class="preview-emoji" id="previewEmoji" data-icon="dynamite"></span>
+                <span class="game-tag">Your game</span>
+              </div>
+              <div class="preview-body">
+                <h3 id="previewTitle">Untitled game</h3>
+                <p class="preview-meta" id="previewMeta">1 question · 20s avg</p>
+                <p class="preview-desc" id="previewDesc">Your cover story appears here.</p>
+                <div class="preview-pills">
+                  <span class="chip"><span data-icon="dynamite"></span> Dynamite on</span>
+                  <span class="chip"><span data-icon="users"></span> Live PIN</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="studio-tips">
+              <h3>Hosting tips</h3>
+              <ul>
+                <li><span data-icon="tv" aria-hidden="true"></span> Put the host screen on a TV or shared screen.</li>
+                <li><span data-icon="phone" aria-hidden="true"></span> Everyone else joins with the PIN on their phone.</li>
+                <li><span data-icon="dynamite" aria-hidden="true"></span> The first player to tap the dynamite gets +200.</li>
+              </ul>
+            </div>
+
+            <button class="btn btn-light btn-block" type="button" id="hostPreview">Host this game</button>
+            <p class="side-note">No account needed. Games live in this browser.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer studio-footer">
+      <div class="footer-inner wrap">
+        <div class="footer-left">
+          <a class="brand" href="/">
+            <span class="brand-mark" data-icon="dynamite"></span>
+            <span class="brand-word">boomlet<em>!</em></span>
+          </a>
+          <p>Trivia with a short fuse.</p>
+        </div>
+        <p class="tiny muted">Prototype note: custom games are stored in your browser's local storage.</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="mobile-savebar">
+    <button class="btn btn-ghost btn-sm" type="button" id="saveMobile">Save</button>
+    <button class="btn btn-primary btn-sm" type="button" id="saveHostMobile">Save &amp; host</button>
+  </div>
+
+  <script type="module" src="/js/create.js"></script>
+</body>
+</html>

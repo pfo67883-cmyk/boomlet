@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Host a game — Boomlet</title>
+  <meta name="description" content="Host a live Boomlet trivia game. Share the PIN and watch the dynamite fly.">
+  <meta name="theme-color" content="#120726">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/themes.css">
+  <link rel="stylesheet" href="/css/host.css">
+</head>
+<body class="host-body">
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="reconnect-banner is-hidden" id="reconnectBanner"><span class="reconnect-dot"></span> Reconnecting to the game…</div>
+
+  <!-- ============================ LOADING ============================ -->
+  <section class="host-screen host-loading" id="screen-loading">
+    <div class="loading-card">
+      <div class="loading-dynamite" aria-hidden="true" data-icon="dynamite"></div>
+      <div class="loading-word">boomlet<span>!</span></div>
+      <div class="loading-bar"><span></span></div>
+      <p>Lighting the fuse…</p>
+    </div>
+  </section>
+
+  <!-- ============================ SETUP ============================ -->
+  <section class="host-screen is-hidden" id="screen-setup">
+    <header class="setup-header wrap">
+      <a class="brand" href="/" aria-label="Boomlet home">
+        <span class="brand-mark" data-icon="dynamite"></span>
+        <span class="brand-word">boomlet<em>!</em></span>
+      </a>
+      <div class="setup-header-actions">
+        <button class="icon-btn" type="button" data-sound-toggle title="Turn sound off" aria-label="Turn sound off"></button>
+        <a href="/" class="btn btn-ghost btn-sm">Back home</a>
+      </div>
+    </header>
+
+    <main class="setup-main wrap">
+      <div class="setup-head">
+        <span class="eyebrow"><span data-icon="film"></span> Host a game</span>
+        <h1>Pick something <span class="grad-text">to blow up.</span></h1>
+        <p>Choose an official pack or one of your own creations. We'll make the PIN and open the lobby.</p>
+      </div>
+
+      <section class="setup-section">
+        <div class="setup-section-head">
+          <h2>Official packs</h2>
+          <span class="badge badge-orange">Ready to play</span>
+        </div>
+        <div class="setup-grid" id="setupOfficial">
+          <div class="setup-game skeleton"></div>
+          <div class="setup-game skeleton"></div>
+          <div class="setup-game skeleton"></div>
+          <div class="setup-game skeleton"></div>
+        </div>
+      </section>
+
+      <section class="setup-section">
+        <div class="setup-section-head">
+          <h2>Your games</h2>
+          <a href="/create" class="btn btn-ghost btn-sm">New game <span aria-hidden="true">+</span></a>
+        </div>
+        <div class="setup-grid" id="setupCustom"></div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ============================ ERROR ============================ -->
+  <section class="host-screen is-hidden" id="screen-error">
+    <div class="error-card">
+      <span class="error-emoji" aria-hidden="true" data-icon="warning"></span>
+      <h1 id="errorTitle">Something fizzled.</h1>
+      <p id="errorMsg">That game could not be started.</p>
+      <div class="error-actions">
+        <button class="btn btn-primary" type="button" id="retrySetup">Host a game</button>
+        <a href="/" class="btn btn-ghost">Back home</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ LOBBY ============================ -->
+  <section class="host-screen is-hidden host-lobby" id="screen-lobby">
+    <header class="lobby-topbar wrap">
+      <div class="host-pin-card">
+        <div class="hpc-join">
+          <span class="hpc-kicker">Join at</span>
+          <strong class="hpc-url" id="joinHostText">localhost:3000/play</strong>
+          <button class="hpc-copy" type="button" id="copyJoinBtn" title="Copy join link"><span data-icon="copy"></span> Copy link</button>
+        </div>
+        <div class="hpc-pin">
+          <span class="hpc-pin-label">Game PIN</span>
+          <strong id="pinDisplay">000 000</strong>
+        </div>
+      </div>
+
+      <div class="lobby-top-actions">
+        <button class="icon-btn" type="button" data-exit title="Close lobby" aria-label="Close lobby"><span data-icon="close"></span></button>
+        <button class="icon-btn" type="button" data-sound-toggle title="Turn sound off" aria-label="Turn sound off"></button>
+        <button class="icon-btn lock-btn" type="button" id="lockBtn" title="Lock the lobby" aria-label="Lock the lobby" data-icon="unlock"></button>
+        <button class="btn btn-ghost btn-sm" type="button" id="addBotsBtn"><span data-icon="bot" aria-hidden="true"></span> Add bots</button>
+        <button class="btn btn-green btn-lg start-btn" type="button" id="startBtn" disabled>Start <span aria-hidden="true">→</span></button>
+      </div>
+    </header>
+
+    <main class="lobby-main wrap">
+      <div class="lobby-status-row">
+        <span class="live-badge"><span class="live-dot"></span> <span data-i18n="host.lobbyLive">Lobby live</span></span>
+        <span class="badge is-hidden" id="demoBadge" data-i18n="host.demoMode">Demo mode</span>
+        <span class="badge badge-red is-hidden" id="lockBadge"><span data-icon="lock"></span> Lobby locked</span>
+      </div>
+
+      <div class="lobby-title">
+        <span class="lobby-emoji" id="lobbyGameEmoji" data-icon="dynamite"></span>
+        <div class="lobby-title-copy">
+          <span class="eyebrow" data-i18n="host.nowHosting">Now hosting</span>
+          <h1 id="lobbyGameTitle">Loading game…</h1>
+          <p><span id="lobbyQuestionCount">0</span> questions · one stick of dynamite · zero mercy</p>
+        </div>
+        <div class="lobby-count">
+          <b id="lobbyCount">0</b>
+          <span data-i18n="common.players">players</span>
+        </div>
+      </div>
+
+      <p class="lobby-hint" id="lobbyHint">Players: open the link above, enter the PIN and pick a character.</p>
+
+      <div class="lobby-players" id="lobbyPlayers"></div>
+
+      <div class="lobby-empty" id="lobbyEmpty">
+        <div class="lobby-empty-art" aria-hidden="true">
+          <span data-icon="couch"></span><span data-icon="dynamite"></span>
+        </div>
+        <h3 data-i18n="host.quiet">It's quiet… too quiet.</h3>
+        <p data-i18n="host.sharePin">Share the PIN with your crew, or add a few bots to warm up the crowd.</p>
+        <div class="lobby-empty-actions">
+          <button class="btn btn-primary" type="button" id="emptyBotsBtn"><span data-icon="bot" aria-hidden="true"></span> <span data-i18n="host.add3Bots">Add 3 bots</span></button>
+          <button class="btn btn-ghost" type="button" id="copyLinkEmpty">Copy join link</button>
+        </div>
+      </div>
+
+      <div class="lobby-invite">
+        <div class="lobby-invite-copy">
+          <span>Invite players</span>
+          <a id="inviteLink" href="/play" target="_blank" rel="noopener">/play</a>
+          <small>Anyone on the same Wi-Fi can join with this link.</small>
+        </div>
+        <button class="btn btn-light btn-sm" type="button" id="copyInviteBtn">Copy link</button>
+      </div>
+    </main>
+    <footer class="lobby-footer" data-i18n="host.tipTv">Tip: put this screen on a TV. Players answer on their phones.</footer>
+  </section>
+
+  <!-- ============================ STARTING ============================ -->
+  <section class="host-screen is-hidden host-starting" id="screen-starting">
+    <div class="starting-card">
+      <span class="starting-game" id="startingGame">Boomlet</span>
+      <div class="starting-number" id="startingNumber">3</div>
+      <p data-i18n="host.starting">Fingers on the buzzers…</p>
+      <div class="starting-fuse"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ============================ QUESTION ============================ -->
+  <section class="host-screen is-hidden host-game" id="screen-question">
+    <header class="game-header wrap">
+      <div class="gh-left">
+        <span class="gh-brand"><span data-icon="dynamite"></span> boomlet!</span>
+        <span class="gh-sep" aria-hidden="true"></span>
+        <span class="gh-game" id="questionGameTitle">Game</span>
+      </div>
+      <div class="gh-center">
+        <span class="gh-progress-text" id="questionProgressText">Question 1 of 8</span>
+        <div class="gh-progress"><span id="questionProgressBar"></span></div>
+      </div>
+      <div class="gh-right">
+        <button class="icon-btn" type="button" data-sound-toggle title="Turn sound off" aria-label="Turn sound off"></button>
+        <button class="icon-btn" type="button" data-exit title="Exit game" aria-label="Exit game"><span data-icon="close"></span></button>
+      </div>
+    </header>
+
+    <main class="question-stage wrap" id="questionStage">
+      <div class="q-statusbar">
+        <span class="answered-pill"><span class="live-dot"></span><b id="answeredNum">0</b> <span>of</span> <b id="answeredTotal">0</b> answered</span>
+        <div class="timer-orb" id="timerOrb">
+          <div class="timer-orb-inner"><span id="timerNum">20</span><small>sec</small></div>
+        </div>
+        <span class="q-position" id="questionBadge">Q1 / 8</span>
+      </div>
+
+      <div class="host-question">
+        <div class="host-media" id="hostMedia" aria-hidden="true" data-icon="flask"></div>
+        <h1 class="host-prompt" id="hostPrompt">Question</h1>
+      </div>
+
+      <div class="host-answers" id="hostAnswers"></div>
+
+      <div class="host-roster-row">
+        <span class="host-roster-label">Players <span id="hostRosterCount">0</span></span>
+        <div class="host-player-chips" id="hostPlayerChips"></div>
+      </div>
+
+      <div class="host-dynamite is-hidden" id="hostDynamite" aria-hidden="true">
+        <span class="host-dyn-emoji" data-icon="dynamite"></span>
+        <span class="host-dyn-label">TAP IT! +200</span>
+      </div>
+      <div class="host-boom" id="hostBoom" aria-hidden="true" data-icon="boom"></div>
+    </main>
+  </section>
+
+  <!-- ============================ REVEAL ============================ -->
+  <section class="host-screen is-hidden host-reveal-screen" id="screen-reveal">
+    <header class="game-header wrap">
+      <div class="gh-left">
+        <span class="gh-brand"><span data-icon="dynamite"></span> boomlet!</span>
+        <span class="gh-sep" aria-hidden="true"></span>
+        <span class="gh-game" id="revealGameTitle">Game</span>
+      </div>
+      <div class="gh-center">
+        <span class="gh-progress-text" id="revealProgressText">Question 1 of 8</span>
+        <div class="gh-progress"><span id="revealProgressBar"></span></div>
+      </div>
+      <div class="gh-right">
+        <button class="icon-btn" type="button" data-sound-toggle title="Turn sound off" aria-label="Turn sound off"></button>
+        <button class="icon-btn" type="button" data-exit title="Exit game" aria-label="Exit game"><span data-icon="close"></span></button>
+      </div>
+    </header>
+
+    <main class="reveal-stage wrap">
+      <div class="reveal-main">
+        <div class="reveal-question-line">
+          <span class="eyebrow">The question was</span>
+          <p id="revealPrompt">…</p>
+        </div>
+        <div class="correct-banner">
+          <span class="correct-check" aria-hidden="true" data-icon="check"></span>
+          <span class="correct-banner-copy">
+            <span data-i18n="host.correctAnswer">Correct answer</span>
+            <strong id="revealCorrect">…</strong>
+          </span>
+          <span class="correct-shape" id="revealShape" aria-hidden="true"></span>
+        </div>
+
+        <div class="count-bars" id="revealCounts"></div>
+
+        <div class="funfact" id="revealFact">
+          <span class="funfact-icon" aria-hidden="true" data-icon="lightbulb"></span>
+          <p id="revealFactText">Fun fact</p>
+        </div>
+
+        <div class="reveal-bottom">
+          <span class="dynasty-badge is-hidden" id="revealDynamite"><span data-icon="dynamite"></span> Someone grabbed the dynamite</span>
+          <div class="next-controls">
+            <span class="next-label"><span data-i18n="host.nextIn">Next in</span> <b id="nextSeconds">5</b>s</span>
+            <button class="btn btn-primary btn-sm" type="button" id="nextBtn"><span data-i18n="host.nextQuestion">Next question</span> <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="leaderboard-card">
+        <div class="leaderboard-head">
+          <h2 data-i18n="host.leaderboard">Leaderboard</h2>
+          <span class="badge" data-i18n="host.top5">Top 5</span>
+        </div>
+        <div class="leaderboard-list" id="revealLeaderboard"></div>
+        <div class="leaderboard-foot" data-i18n="host.scoresUpdate">Scores update after every question.</div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ============================ FINAL ============================ -->
+  <section class="host-screen is-hidden host-final" id="screen-final">
+    <header class="game-header wrap">
+      <div class="gh-left"><span class="gh-brand"><span data-icon="dynamite"></span> boomlet!</span></div>
+      <div class="gh-right">
+        <button class="icon-btn" type="button" data-sound-toggle title="Turn sound off" aria-label="Turn sound off"></button>
+        <button class="icon-btn" type="button" data-exit title="Leave game" aria-label="Leave game"><span data-icon="close"></span></button>
+      </div>
+    </header>
+
+    <main class="final-stage wrap">
+      <span class="final-kicker" id="finalKicker" data-i18n="host.thatsAWrap">That's a wrap!</span>
+      <h1 data-i18n="host.whatABoom">What a <span class="grad-text">boom.</span></h1>
+      <p class="final-summary" id="finalSummary">0 players played. 0 regrets.</p>
+
+      <div class="podium" id="finalPodium"></div>
+
+      <div class="final-details">
+        <div class="dynamite-champ" id="dynamiteChamp"></div>
+        <div class="final-standings-card">
+          <div class="final-standings-head">
+            <h2 data-i18n="host.finalStandings">Final standings</h2>
+            <span class="badge" id="finalPlayerCount">0 players</span>
+          </div>
+          <div class="final-standings" id="finalStandings"></div>
+        </div>
+      </div>
+
+      <div class="final-actions">
+        <button class="btn btn-primary btn-lg" type="button" id="playAgainBtn" data-i18n="host.playAgain">Play again</button>
+        <a href="/" class="btn btn-ghost" data-i18n="common.backHome">Back home</a>
+      </div>
+    </main>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/host.js"></script>
+</body>
+</html>
