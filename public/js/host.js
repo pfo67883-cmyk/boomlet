@@ -197,7 +197,10 @@ async function loadInfo() {
 }
 
 function baseUrl() {
-  return (state.info?.lanUrl || window.location.origin).replace(/\/$/, '');
+  const host = window.location.hostname;
+  const isLocal = host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]';
+  if (isLocal && state.info?.lanUrl) return state.info.lanUrl.replace(/\/$/, '');
+  return window.location.origin.replace(/\/$/, '');
 }
 
 function paintInvite() {
